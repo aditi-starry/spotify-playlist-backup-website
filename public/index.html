@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Playlist Backup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>⊹ Spotify Playlist Backup ⊹</h1>
+
+            <p class="subtitle">
+                Login with Spotify and backup your playlists as CSV and JSON files.
+            </p>
+
+            <a href="/login" class="login-btn">
+            Connect Spotify
+            </a>
+
+            <div id="selectionInfo">
+                Selected playlists: 0
+            </div>
+
+            <button id="backupBtn"> Backup as JSON </button>
+            <button id="csvBtn">Backup as CSV</button>
+
+            <p id="backupStatus"></p>
+
+            <div id="playlistContainer"></div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
