@@ -1,23 +1,11 @@
-# Website
-Current state: Login -> Fetch playlists -> Display playlists
-we can:
-[✓] Login
-[✓] Show Playlists
-[ ] Select Playlists
-[ ] Backup Playlists
+Current Status:
+- Login works
+- Playlist fetching works
+- Playlist selection works
+- JSON backup download works
+- Project pushed to GitHub
 
-### What the next step will be -> We'll make playlists selectable.
-
-### What comes after that, once selection works:
-
-Select Playlists
-↓
-Backup Button
-↓
-Fetch Tracks
-↓
-Create JSON
-
-The first backup format we'll generate will probably be JSON.
-Why?
-Because it's easy:
+Next:
+- CSV export
+- Multiple playlist export
+- Better UX
