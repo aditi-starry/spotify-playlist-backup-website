@@ -4,7 +4,7 @@ A full-stack web application that allows Spotify users to back up their playlist
 
 ---
 
-## 📖 Why I Built This
+## Why I Made This
 
 One day, I opened Spotify and noticed that one of my playlists had suddenly disappeared due to some temporary glitch. The playlist reappeared after refreshing the app, but it got me thinking:
 
@@ -16,7 +16,7 @@ That experience inspired me to build **Spotify Playlist Backup** — a simple to
 
 ---
 
-## ✨ Features
+## Features:
 
 ### Authentication
 - Spotify OAuth 2.0 Login
@@ -42,7 +42,7 @@ That experience inspired me to build **Spotify Playlist Backup** — a simple to
 
 ---
 
-## 📸 Screenshots
+## Screenshots:
 
 ### Login Page
 
@@ -58,7 +58,7 @@ That experience inspired me to build **Spotify Playlist Backup** — a simple to
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack:
 
 ### Frontend
 - HTML5
@@ -126,7 +126,7 @@ http://localhost:3000
 
 ---
 
-## 🔄 How It Works
+## How It Works:
 
 1. Log in using your Spotify account.
 2. The application fetches your playlists using the Spotify API.
@@ -138,7 +138,7 @@ http://localhost:3000
 
 ---
 
-## 📂 Project Structure
+## Project Structure:
 
 ```text
 spotify-playlist-backup/
@@ -156,7 +156,7 @@ spotify-playlist-backup/
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements:
 
 - Better UI design
 - Search and filtering
