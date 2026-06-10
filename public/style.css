@@ -106,6 +106,22 @@ h1 {
     font-weight: bold;
 }
 
+.select-all-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+#selectAllCheckbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
 #playlistContainer {
     margin-top: 25px;
     display: grid;
@@ -139,6 +155,13 @@ h1 {
     font-size: 14px;
     text-align: justify;
     color: rgb(198, 197, 197)
+}
+
+.track-count {
+    color: #1db954;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
 .playlist-card.selected {

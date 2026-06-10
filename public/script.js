@@ -60,8 +60,55 @@ async function loadPlaylists() {
 
 loadPlaylists();
 
-const backupBtn =
-    document.getElementById("backupBtn");
+const selectAllCheckbox =
+    document.getElementById(
+        "selectAllCheckbox"
+    );
+
+selectAllCheckbox.addEventListener(
+    "change",
+    () => {
+
+        if (selectAllCheckbox.checked) {
+
+            Object.keys(playlistMap)
+                .forEach(id => {
+                    selectedPlaylists.add(id);
+                });
+
+            document
+                .querySelectorAll(
+                    ".playlist-card"
+                )
+                .forEach(card => {
+                    card.classList.add(
+                        "selected"
+                    );
+                });
+
+        } else {
+
+            selectedPlaylists.clear();
+
+            document
+                .querySelectorAll(
+                    ".playlist-card"
+                )
+                .forEach(card => {
+                    card.classList.remove(
+                        "selected"
+                    );
+                });
+
+        }
+
+        updateSelectionInfo();
+        selectAllCheckbox.checked = selectedPlaylists.size === Object.keys(playlistMap).length;
+
+    }
+);
+
+const backupBtn = document.getElementById("backupBtn");
 
 backupBtn.addEventListener("click", async () => {
 
@@ -72,15 +119,19 @@ backupBtn.addEventListener("click", async () => {
         alert("Select a playlist first");
         return;
     }
+    for (const playlistId of playlistIds) {
+
     const response =
         await fetch(
-            `/api/playlist-tracks?id=${playlistIds[0]}`
+            `/api/playlist-tracks?id=${playlistId}`
         );
+
     const tracks =
         await response.json();
-    // HERO CODE: which converts the tracks data into a downloadable JSON file
+
+    //hero code to convert tracks to JSON and trigger download
     const jsonData =
-    JSON.stringify(tracks, null, 2);
+        JSON.stringify(tracks, null, 2);
 
     const blob =
         new Blob(
@@ -90,26 +141,108 @@ backupBtn.addEventListener("click", async () => {
             }
         );
 
-    const url =  URL.createObjectURL(blob);
+    const url =
+        URL.createObjectURL(blob);
 
-    const link = document.createElement("a");
+    const link =
+        document.createElement("a");
+
+    const playlistName =
+        playlistMap[playlistId];
+
+    const safeFileName =
+        playlistName
+            .replace(/[^a-z0-9]/gi, "-")
+            .toLowerCase();
 
     link.href = url;
 
-    const playlistName =
-    playlistMap[playlistIds[0]];
-
-    const safeFileName =playlistName.replace(/[^a-z0-9]/gi, "-").toLowerCase();
-
-    link.download = `${safeFileName}.json`;
+    link.download =
+        `${safeFileName}.json`;
 
     document.body.appendChild(link);
-    link.click();
 
-    document.getElementById("backupStatus").textContent =`✓ Downloaded ${safeFileName}.json`;
+    link.click();
 
     document.body.removeChild(link);
 
     URL.revokeObjectURL(url);
     //
+}
+document.getElementById("backupStatus").textContent = `✓ Downloaded ${playlistIds.length} playlist(s)`;
+});
+
+const csvBtn = document.getElementById("csvBtn");
+
+csvBtn.addEventListener("click", async () => {
+
+    const playlistIds =
+        Array.from(selectedPlaylists);
+
+    if (playlistIds.length === 0) {
+        alert("Select a playlist first");
+        return;
+    }
+
+    for (const playlistId of playlistIds) {
+
+    const response =
+        await fetch(
+            `/api/playlist-tracks?id=${playlistId}`
+        );
+
+    const tracks =
+        await response.json();
+
+    const csvRows = [
+        "Song Name,Artist"
+    ];
+
+    tracks.forEach(track => {
+
+        csvRows.push(
+            `"${track.name}","${track.artist}"`
+        );
+
+    });
+
+    const csvContent =
+        csvRows.join("\n");
+
+    const blob =
+        new Blob(
+            [csvContent],
+            {
+                type: "text/csv"
+            }
+        );
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const link =
+        document.createElement("a");
+
+    const playlistName =
+        playlistMap[playlistId];
+
+    const safeFileName =
+        playlistName
+            .replace(/[^a-z0-9]/gi, "-")
+            .toLowerCase();
+
+    link.href = url;
+
+    link.download =
+        `${safeFileName}.csv`;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+document.getElementById("backupStatus").textContent =`✓ Downloaded ${playlistIds.length} CSV file(s)`;
 });
