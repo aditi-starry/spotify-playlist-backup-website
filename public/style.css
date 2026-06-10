@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Geom', sans-serif;
 }
 
 body {
@@ -157,12 +158,6 @@ h1 {
     color: rgb(198, 197, 197)
 }
 
-.track-count {
-    color: #1db954;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
 
 .playlist-card.selected {
     border: 2px solid #1db954;
